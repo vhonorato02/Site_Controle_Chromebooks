@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { KeyRound } from 'lucide-react';
 
 interface DeviceEnrollViewProps {
@@ -9,7 +9,22 @@ interface DeviceEnrollViewProps {
 export const DeviceEnrollView: React.FC<DeviceEnrollViewProps> = ({ onSubmit }) => {
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [sending, setSending] = useState(false);
+  const [sending, setSending] = useState(() => /^#liberar=/.test(window.location.hash));
+  const autoTried = useRef(false);
+
+  // Link de liberação: /#liberar=CODIGO. O fragmento nunca vai ao servidor nem ao Referer e é apagado da barra ao ler.
+  useEffect(() => {
+    if (autoTried.current) return;
+    autoTried.current = true;
+    const match = /^#liberar=(.{1,100})$/.exec(window.location.hash);
+    if (!match) return;
+    const fromLink = decodeURIComponent(match[1]);
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    void onSubmit(fromLink).then((result) => {
+      setSending(false);
+      if (!result.ok) setError(result.error ?? 'Link de liberação inválido.');
+    });
+  }, [onSubmit]);
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
