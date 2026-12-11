@@ -43,3 +43,4 @@
 - Verificado em produção: home 200; `load` sem cookie 401; liberação por código 200; `load` com cookie 200 com dados do banco; tela "Liberar este aparelho" renderiza.
 - Não verificado: fluxo completo no navegador logado (entregar/devolver), entrega com foto/assinatura (Storage), conta admin com MFA.
 - Token temporário do Supabase usado na checagem foi revogado.
+- **Liberação por link (11/12):** o usuário não quer digitar o código. Link `https://anglo-chromebooks.vercel.app/#liberar=<KIOSK_ACCESS_CODE>` libera o aparelho sozinho (fragmento não vai ao servidor, é apagado da barra). Guardado em `.secrets/link-liberar.txt` (fora do git). Testado em produção: abre direto no Balcão.
