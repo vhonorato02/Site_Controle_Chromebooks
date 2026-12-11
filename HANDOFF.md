@@ -34,3 +34,12 @@
 - Causa: a Vercel não roda o servidor Node; `/api/workspace` dava 404. Conserto: função da Vercel + liberação do aparelho por código do balcão (ADR 0003, adendo).
 - PR https://github.com/murilocatto/Site_Controle_Chromebooks/pull/10 (branch `fix/vercel-api-balcao` no fork vhonorato02). Testado local contra o Supabase real; deploy real não verificado.
 - Pendente (só quem tem acesso ao projeto Vercel do Murilo): cadastrar as 6 variáveis em Production (valores de `KIOSK_ACCESS_CODE` e `KIOSK_COOKIE_SECRET` gerados em `.secrets/vercel-env.txt`, fora do git), mergear o PR e conferir o site.
+
+## 11/12/2026: migração para a conta do dono (Vercel no ar)
+- **Repositório canônico:** `vhonorato02/Site_Controle_Chromebooks` (`main` = PR #8 + correção #10). O PR #10 em `murilocatto/...` segue aberto, sem necessidade.
+- **Supabase:** já estava na conta do dono (org `vhonorato02's Org`, projeto `chromecontrol-anglo`, ref `wetkkkcyeddiqerksfnu`, us-east-1). Nada a migrar; migrations 0001–0011 aplicadas (4 tabelas, 28 funções), conta `operator` ativa.
+- **Vercel:** projeto `anglo-chromebooks` no time `jose-victors-projects-5cc9abbe`, ligado ao repositório do dono (push na `main` publica). URL: https://anglo-chromebooks.vercel.app
+- 6 variáveis cadastradas em Production (sensíveis). Valores de `KIOSK_ACCESS_CODE` e `KIOSK_COOKIE_SECRET` em `.secrets/vercel-env.txt` (fora do git).
+- Verificado em produção: home 200; `load` sem cookie 401; liberação por código 200; `load` com cookie 200 com dados do banco; tela "Liberar este aparelho" renderiza.
+- Não verificado: fluxo completo no navegador logado (entregar/devolver), entrega com foto/assinatura (Storage), conta admin com MFA.
+- Token temporário do Supabase usado na checagem foi revogado.
