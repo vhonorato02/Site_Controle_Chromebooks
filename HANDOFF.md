@@ -17,7 +17,7 @@
 
 ## Banco real (09/12/2026)
 - Projeto Supabase Free `chromecontrol-anglo` (ref `<ref-do-projeto>`, Américas), na conta GitHub do dono. Migrations 0001–0011 aplicadas (banco novo): 4 tabelas, todas com RLS, 28 funções, gatilho de e-mail.
-- Conta do balcão: `<email-do-balcao>` (e-mail fictício, sem caixa de entrada), perfil `operator` ativo. Senha no `.env` (ignorado pelo git) e cifrada por DPAPI em `.secrets/` (ignorado). A senha do banco também está só em `.secrets/` (DPAPI, usuário Windows atual).
+- Conta do balcão: e-mail da conta do balcão (guardado fora do git), perfil `operator` ativo. Senha no `.env` (ignorado pelo git) e cifrada por DPAPI em `.secrets/` (ignorado). A senha do banco também está só em `.secrets/` (DPAPI, usuário Windows atual).
 - Teste com o banco real via `pnpm build && pnpm start`: `load` 200; criar Chromebook, entregar (reserva), devolver; devolução com versão velha recusada com 409; versão certa aceita. Equipamento de teste `TESTE-001` (histórico de 5 eventos) ficou no banco.
 
 ## Não verificado
@@ -38,7 +38,7 @@
 ## 11/12/2026: migração para a conta do dono (Vercel no ar)
 - **Repositório canônico:** `vhonorato02/Site_Controle_Chromebooks` (`main` = PR #8 + correção #10). O PR #10 em `murilocatto/...` segue aberto, sem necessidade.
 - **Supabase:** já estava na conta do dono (org `vhonorato02's Org`, projeto `chromecontrol-anglo`, ref `<ref-do-projeto>`, us-east-1). Nada a migrar; migrations 0001–0011 aplicadas (4 tabelas, 28 funções), conta `operator` ativa.
-- **Vercel:** projeto `anglo-chromebooks` no time `do-dono`, ligado ao repositório do dono (push na `main` publica). URL: https://anglo-chromebooks.vercel.app
+- **Vercel:** projeto `anglo-chromebooks` no time do dono, ligado ao repositório do dono (push na `main` publica). URL: https://anglo-chromebooks.vercel.app
 - 6 variáveis cadastradas em Production (sensíveis). Valores de `KIOSK_ACCESS_CODE` e `KIOSK_COOKIE_SECRET` em `.secrets/vercel-env.txt` (fora do git).
 - Verificado em produção: home 200; `load` sem cookie 401; liberação por código 200; `load` com cookie 200 com dados do banco; tela "Liberar este aparelho" renderiza.
 - Não verificado: fluxo completo no navegador logado (entregar/devolver), entrega com foto/assinatura (Storage), conta admin com MFA.
