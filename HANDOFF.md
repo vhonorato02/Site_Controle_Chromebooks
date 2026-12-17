@@ -44,3 +44,9 @@
 - Não verificado: fluxo completo no navegador logado (entregar/devolver), entrega com foto/assinatura (Storage), conta admin com MFA.
 - Token temporário do Supabase usado na checagem foi revogado.
 - **Liberação por link (11/12):** o usuário não quer digitar o código. Link `https://anglo-chromebooks.vercel.app/#liberar=<KIOSK_ACCESS_CODE>` libera o aparelho sozinho (fragmento não vai ao servidor, é apagado da barra). Guardado em `.secrets/link-liberar.txt` (fora do git). Testado em produção: abre direto no Balcão.
+
+## 17/12/2026: acesso sem login nem código
+- Decisão do dono: quem acessa já é interno; removidos o código de liberação, o cookie de aparelho e a tela "Liberar este aparelho". A API só confere mesma origem.
+- `KIOSK_ACCESS_CODE` e `KIOSK_COOKIE_SECRET` não são mais usados: apagar das variáveis de produção do projeto de hospedagem.
+- Risco aceito pelo dono: qualquer pessoa com o link acessa os dados do balcão (nomes, fotos e assinaturas de alunos, LGPD).
+- A senha legada foi removida de todo o histórico git (17/12).
